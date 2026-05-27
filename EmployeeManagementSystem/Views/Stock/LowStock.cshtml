@@ -1,0 +1,9 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.Stock>
+@{ ViewData["Title"] = "Low Stock Items"; }
+<div class="page-header animate-in"><h2><i class="bi bi-exclamation-triangle-fill me-2 text-warning"></i>Low Stock Alerts</h2><a href="/Stock" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Stock</a></div>
+<div class="card animate-in"><div class="card-body p-0">
+@if(Model.Any()){
+<div class="table-responsive"><table class="table"><thead><tr><th>Item</th><th>Available</th><th>Threshold</th><th>Total</th><th>Status</th></tr></thead>
+<tbody>@foreach(var s in Model){<tr><td class="fw-semibold">@(s.Item?.ItemName ?? "—")</td><td class="text-danger fw-bold">@s.AvailableQuantity</td><td>@s.MinimumThreshold</td><td>@s.TotalQuantity</td><td><span class="badge bg-danger">Restock Needed</span></td></tr>}</tbody></table></div>
+} else {<div class="empty-state"><i class="bi bi-check-circle text-success" style="font-size:64px;"></i><h5 class="text-success">All stock levels are healthy!</h5></div>}
+</div></div>

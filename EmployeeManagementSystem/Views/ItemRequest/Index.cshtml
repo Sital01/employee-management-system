@@ -1,0 +1,13 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.ItemRequest>
+@{ ViewData["Title"] = "All Requests"; }
+<div class="page-header animate-in"><h2><i class="bi bi-card-checklist me-2"></i>All Item Requests</h2><a href="/ItemRequest/Pending" class="btn btn-warning"><i class="bi bi-clock me-1"></i>Pending Only</a></div>
+<div class="card animate-in"><div class="card-body p-0">
+@if(Model.Any()){
+<div class="table-responsive"><table class="table"><thead><tr><th>Employee</th><th>Item</th><th>Qty</th><th>Reason</th><th>Date</th><th>Status</th><th>Admin Remarks</th></tr></thead>
+<tbody>@foreach(var r in Model){<tr>
+<td class="fw-semibold">@(r.Employee?.FullName ?? "—")</td><td>@(r.Item?.ItemName ?? "—")</td><td>@r.Quantity</td>
+<td>@(r.Reason ?? "—")</td><td>@r.RequestDate.ToString("MMM dd, yyyy")</td>
+<td><span class="badge-status @(r.Status=="Pending"?"badge-pending":r.Status=="Approved"?"badge-approved":"badge-rejected")">@r.Status</span></td>
+<td>@(r.AdminRemarks ?? "—")</td></tr>}</tbody></table></div>
+} else {<div class="empty-state"><i class="bi bi-inbox"></i><h5>No requests found</h5></div>}
+</div></div>

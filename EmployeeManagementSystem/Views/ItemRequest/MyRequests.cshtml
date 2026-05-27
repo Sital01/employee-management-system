@@ -1,0 +1,53 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.ItemRequest>
+@{ ViewData["Title"] = "My Requests"; }
+
+<div class="page-header animate-in">
+    <h2>My Requests</h2>
+    <a href="/ItemRequest/Create" class="btn btn-primary">New Request</a>
+</div>
+
+<div class="card animate-in">
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Admin Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@(r.Item?.ItemName ?? "—")</td>
+                                <td>@r.Quantity</td>
+                                <td>@(r.Reason ?? "—")</td>
+                                <td>@r.RequestDate.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <span class="badge-status @(r.Status == "Pending" ? "badge-pending" : r.Status == "Approved" ? "badge-approved" : "badge-rejected")">
+                                        @r.Status
+                                    </span>
+                                </td>
+                                <td>@(r.AdminRemarks ?? "—")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <h5>No requests yet</h5>
+                <p>Submit a request for an item you need.</p>
+            </div>
+        }
+    </div>
+</div>

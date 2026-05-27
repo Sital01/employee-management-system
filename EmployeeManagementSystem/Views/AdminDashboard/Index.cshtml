@@ -1,0 +1,141 @@
+@model EmployeeManagementSystem.Services.AdminDashboardData
+@{ ViewData["Title"] = "Admin Dashboard"; }
+
+<div class="page-header animate-in">
+    <div>
+        <h2>Dashboard</h2>
+        <span class="breadcrumb">Welcome to Swift Technology Management System</span>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.TotalEmployees</div>
+            <div class="stat-label">Total Employees</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.TotalVendors</div>
+            <div class="stat-label">Total Vendors</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.TotalItems</div>
+            <div class="stat-label">Total Items</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.TotalAssignedAssets</div>
+            <div class="stat-label">Assigned Assets</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.LowStockCount</div>
+            <div class="stat-label">Low Stock Items</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.PendingRequests</div>
+            <div class="stat-label">Pending Requests</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card animate-in">
+            <div class="stat-value">@Model.BrokenItems</div>
+            <div class="stat-label">Broken Items</div>
+        </div>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="chart-container animate-in">
+            <h6 class="mb-3 fw-bold">Stock Overview</h6>
+            <div style="position: relative; height: 240px; width: 100%;">
+                <canvas id="stockChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="chart-container animate-in">
+            <h6 class="mb-3 fw-bold">Vendor Supply</h6>
+            <div style="position: relative; height: 240px; width: 100%;">
+                <canvas id="vendorChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="chart-container animate-in">
+            <h6 class="mb-3 fw-bold">Monthly Transfers</h6>
+            <div style="position: relative; height: 200px; width: 100%;">
+                <canvas id="transferChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    fetch('/AdminDashboard/GetChartData')
+        .then(r => r.json())
+        .then(data => {
+            // Stock Chart
+            new Chart(document.getElementById('stockChart'), {
+                type: 'bar',
+                data: {
+                    labels: data.stockChart.map(d => d.label),
+                    datasets: [{
+                        label: 'Available Stock',
+                        data: data.stockChart.map(d => d.value),
+                        backgroundColor: 'rgba(79,70,229,0.7)',
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Vendor Chart
+            const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#06b6d4','#8b5cf6','#ec4899','#14b8a6','#f97316','#6366f1'];
+            new Chart(document.getElementById('vendorChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: data.vendorChart.map(d => d.label),
+                    datasets: [{
+                        data: data.vendorChart.map(d => d.value),
+                        backgroundColor: colors,
+                        borderWidth: 0
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            // Transfer Chart
+            new Chart(document.getElementById('transferChart'), {
+                type: 'line',
+                data: {
+                    labels: data.transferChart.map(d => d.label),
+                    datasets: [{
+                        label: 'Transfers',
+                        data: data.transferChart.map(d => d.value),
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6,182,212,0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#06b6d4'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+        });
+</script>
+}

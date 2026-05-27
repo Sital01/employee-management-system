@@ -1,0 +1,52 @@
+@model EmployeeManagementSystem.ViewModels.ItemRequest.ItemRequestCreateViewModel
+@{ ViewData["Title"] = "Request Item"; }
+
+<div class="page-header animate-in">
+    <h2>Request Item</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card animate-in">
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="All" class="alert alert-danger"
+                         style="display:@(ViewData.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="ItemId" class="form-label"></label>
+                        <select asp-for="ItemId" asp-items="Model.Items" class="form-select">
+                            <option value="">-- Select Item --</option>
+                        </select>
+                        <span asp-validation-for="ItemId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Quantity" class="form-label"></label>
+                        <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RequiredDate" class="form-label"></label>
+                        <input asp-for="RequiredDate" class="form-control" type="date" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Reason" class="form-label"></label>
+                        <textarea asp-for="Reason" class="form-control" rows="3"
+                                  placeholder="Why do you need this item?"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                        <a href="/ItemRequest/MyRequests" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,49 @@
+@model EmployeeManagementSystem.ViewModels.Account.EditProfileViewModel
+@{ ViewData["Title"] = "Edit Profile"; }
+
+<div class="page-header">
+    <h2><i class="bi bi-person-gear me-2"></i>Edit Profile</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card animate-in">
+            <div class="card-header"><i class="bi bi-pencil-square me-2"></i>Profile Information</div>
+            <div class="card-body p-4">
+                <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="alert alert-danger" style="display:@(ViewData.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+
+                    <div class="text-center mb-4">
+                        <img src="@(Model.ExistingProfilePicture ?? "/images/default-avatar.png")"
+                             id="profilePreview" class="profile-preview"
+                             onerror="this.src='/images/default-avatar.png'" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Full Name</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ProfilePicture" class="form-label">Profile Picture</label>
+                        <input asp-for="ProfilePicture" class="form-control" id="profilePictureInput" type="file" accept="image/*" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save Changes</button>
+                        <a href="javascript:history.back()" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,15 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.Stock>
+@{ ViewData["Title"] = "Stock Management"; }
+<div class="page-header animate-in"><h2><i class="bi bi-archive-fill me-2"></i>Stock Management</h2><a href="/Stock/LowStock" class="btn btn-warning"><i class="bi bi-exclamation-triangle me-1"></i>Low Stock</a></div>
+<div class="card animate-in"><div class="card-body p-0">
+@if(Model.Any()){
+<div class="table-responsive"><table class="table"><thead><tr><th>Item</th><th>Total</th><th>Available</th><th>Assigned</th><th>Used</th><th>Broken</th><th>Threshold</th><th>Status</th><th>Last Updated</th></tr></thead>
+<tbody>@foreach(var s in Model){<tr>
+<td class="fw-semibold">@(s.Item?.ItemName ?? "—")</td><td>@s.TotalQuantity</td>
+<td><span class="fw-bold @(s.AvailableQuantity<=s.MinimumThreshold?"text-danger":"text-success")">@s.AvailableQuantity</span></td>
+<td>@s.AssignedQuantity</td><td>@s.UsedQuantity</td><td class="@(s.BrokenQuantity>0?"text-danger fw-bold":"")">@s.BrokenQuantity</td>
+<td>@s.MinimumThreshold</td>
+<td>@if(s.RestockNeeded){<span class="badge bg-danger">Restock Needed</span>}else{<span class="badge bg-success">OK</span>}</td>
+<td>@s.LastUpdated.ToString("MMM dd, HH:mm")</td></tr>}</tbody></table></div>
+} else {<div class="empty-state"><i class="bi bi-archive"></i><h5>No stock records</h5></div>}
+</div></div>

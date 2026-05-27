@@ -1,0 +1,66 @@
+@model EmployeeManagementSystem.Services.UserDashboardData
+@{ ViewData["Title"] = "My Dashboard"; }
+
+<div class="page-header animate-in">
+    <div>
+        <h2>Welcome, @ViewBag.EmployeeName!</h2>
+        <span class="breadcrumb">Your personal dashboard</span>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card h-100 animate-in">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="stat-label mb-1">My Assets</div>
+                        <div class="stat-value display-5 fw-bold text-dark">@Model.MyAssets</div>
+                    </div>
+                </div>
+                <div class="text-muted small">Items currently assigned to you</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card h-100 animate-in">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="stat-label mb-1">Pending Requests</div>
+                        <div class="stat-value display-5 fw-bold text-dark">@Model.PendingRequests</div>
+                    </div>
+                </div>
+                <div class="text-muted small">Awaiting admin approval</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card h-100 animate-in">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="stat-label mb-1">Returns Due</div>
+                        <div class="stat-value display-5 fw-bold text-dark">@Model.ReturnDue</div>
+                    </div>
+                </div>
+                <div class="text-muted small">Items that need to be returned</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card animate-in">
+            <div class="card-header">Quick Actions</div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="/ItemRequest/Create" class="btn btn-primary px-4">Request an Item</a>
+                    <a href="/MyAssets" class="btn btn-outline-primary px-4">View My Assets</a>
+                    <a href="/ItemRequest/MyRequests" class="btn btn-outline-primary px-4">My Requests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

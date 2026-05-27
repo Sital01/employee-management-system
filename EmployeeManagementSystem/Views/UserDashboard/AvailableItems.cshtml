@@ -1,0 +1,47 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.Stock>
+@{ ViewData["Title"] = "Available Items"; }
+
+<div class="page-header animate-in">
+    <div>
+        <h2>Available Inventory</h2>
+        <span class="breadcrumb">Browse items available for request</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    @foreach (var stock in Model)
+    {
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100 animate-in shadow-sm">
+                @if (!string.IsNullOrEmpty(stock.Item?.ImagePath))
+                {
+                    <img src="@stock.Item.ImagePath" class="card-img-top" alt="@stock.Item.ItemName" style="height: 180px; object-fit: cover;" onerror="this.src='/images/default-item.png'">
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center rounded-top" style="height: 180px;">
+                        <span class="text-secondary">No Image</span>
+                    </div>
+                }
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate" title="@(stock.Item?.ItemName)">@(stock.Item?.ItemName)</h5>
+                    <p class="card-text text-muted small mb-2 text-truncate">@(stock.Item?.Description ?? "No description available")</p>
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success rounded-pill px-3 py-2">
+                                @stock.AvailableQuantity Available
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center py-5 text-muted">
+            <p class="mt-3">No items are currently available in the inventory.</p>
+        </div>
+    }
+</div>

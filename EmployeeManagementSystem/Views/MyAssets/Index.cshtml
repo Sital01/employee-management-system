@@ -1,0 +1,41 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.Transfer>
+@{ ViewData["Title"] = "My Assets"; }
+<div class="page-header animate-in"><h2>My Assets</h2></div>
+@if (ViewBag.EmployeeStatus == "Pending" || ViewBag.EmployeeStatus == "Not Linked") {
+    <div class="alert alert-warning d-flex align-items-center animate-in" role="alert">
+        <i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2"></i>
+        <div>Your account is not fully linked or is pending verification. Some features may be restricted. Contact admin if you need assistance.</div>
+    </div>
+}
+<div class="card animate-in"><div class="card-body p-0">
+@if(Model.Any()){
+<div class="table-responsive"><table class="table"><thead><tr><th>Item</th><th>Qty</th><th>Condition</th><th>Assigned Date</th><th>Expected Return</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>@foreach(var t in Model){<tr>
+<td class="fw-semibold">@(t.Item?.ItemName ?? "—")</td><td>@t.Quantity</td><td>@t.ConditionGiven</td>
+<td>@t.TransferDate.ToString("MMM dd, yyyy")</td><td>@(t.ExpectedReturnDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+<td><span class="badge-status @(t.Status=="Assigned"?"badge-assigned":t.Status=="Returned"?"badge-returned":"badge-damaged")">@t.Status</span></td>
+<td>
+@if(t.Status=="Assigned"){
+<button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#returnModal-@t.TransferId">Return</button>
+<button class="btn btn-sm btn-outline-danger ms-1" data-bs-toggle="modal" data-bs-target="#damageModal-@t.TransferId">Damage</button>
+
+<!-- Return Modal -->
+<div class="modal fade" id="returnModal-@t.TransferId" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h5 class="modal-title">Return Item</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<form asp-action="ReturnItem" method="post"><div class="modal-body">
+<input type="hidden" name="transferId" value="@t.TransferId"/>
+<p><strong>Item:</strong> @t.Item?.ItemName (Qty: @t.Quantity)</p>
+<div class="mb-3"><label class="form-label">Remarks (optional)</label><textarea name="remarks" class="form-control" rows="2"></textarea></div>
+</div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-success">Confirm Return</button></div></form></div></div></div>
+
+<!-- Damage Modal -->
+<div class="modal fade" id="damageModal-@t.TransferId" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h5 class="modal-title">Report Damage</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<form asp-action="ReportDamage" method="post"><div class="modal-body">
+<input type="hidden" name="transferId" value="@t.TransferId"/>
+<p class="text-danger">This will mark the item as damaged.</p>
+<div class="mb-3"><label class="form-label">Describe the damage</label><textarea name="remarks" class="form-control" rows="2" required></textarea></div>
+</div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Report Damage</button></div></form></div></div></div>
+}</td></tr>}</tbody></table></div>
+} else {<div class="empty-state"><h5>No assets assigned</h5></div>}
+</div></div>

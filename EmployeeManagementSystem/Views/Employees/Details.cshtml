@@ -1,0 +1,49 @@
+@model EmployeeManagementSystem.Models.Entities.Employee
+@{ ViewData["Title"] = "Employee Details"; }
+<div class="page-header"><h2><i class="bi bi-person me-2"></i>Employee Details</h2><a href="/Employees" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a></div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card animate-in text-center">
+            <div class="card-body p-4">
+                <img src="@(Model.ProfilePicture ?? "/images/default-avatar.png")" class="profile-preview mb-3" onerror="this.src='/images/default-avatar.png'" />
+                <h5 class="fw-bold">@Model.FullName</h5>
+                <p class="text-muted">@Model.Position — @Model.Department</p>
+                <span class="badge-status @(Model.Status == "Active" ? "badge-active" : "badge-inactive")">@Model.Status</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card animate-in">
+            <div class="card-header">Information</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6"><strong>Email:</strong><br/>@Model.Email</div>
+                    <div class="col-md-6"><strong>Phone:</strong><br/>@(Model.Phone ?? "—")</div>
+                    <div class="col-md-6"><strong>Company ID:</strong><br/>@(Model.CompanyId ?? "—")</div>
+                    <div class="col-md-6"><strong>Department:</strong><br/>@Model.Department</div>
+                    <div class="col-md-6"><strong>Position:</strong><br/>@Model.Position</div>
+                    <div class="col-md-6"><strong>Employee Type:</strong><br/>@(Model.EmployeeType?.TypeName ?? "—")</div>
+                    <div class="col-md-6"><strong>Salary:</strong><br/>Rs. @Model.Salary.ToString("N2")</div>
+                    <div class="col-md-6"><strong>Joining Date:</strong><br/>@Model.JoiningDate.ToString("MMM dd, yyyy")</div>
+                    <div class="col-12"><strong>Address:</strong><br/>@(Model.Address ?? "—")</div>
+                </div>
+            </div>
+        </div>
+        @if (Model.Transfers.Any())
+        {
+            <div class="card mt-4 animate-in">
+                <div class="card-header">Assigned Items (@Model.Transfers.Count(t => t.Status == "Assigned"))</div>
+                <div class="card-body p-0">
+                    <table class="table"><thead><tr><th>Item</th><th>Qty</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var t in Model.Transfers.OrderByDescending(t => t.TransferDate))
+                        {
+                            <tr><td>@t.Item?.ItemName</td><td>@t.Quantity</td><td>@t.TransferDate.ToString("MMM dd, yyyy")</td>
+                            <td><span class="badge-status @(t.Status == "Assigned" ? "badge-assigned" : t.Status == "Returned" ? "badge-returned" : "badge-damaged")">@t.Status</span></td></tr>
+                        }
+                    </tbody></table>
+                </div>
+            </div>
+        }
+    </div>
+</div>

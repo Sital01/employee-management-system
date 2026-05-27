@@ -1,0 +1,19 @@
+@model IEnumerable<EmployeeManagementSystem.Models.Entities.Transfer>
+@{ ViewData["Title"] = "Transfers"; }
+<div class="page-header animate-in"><h2><i class="bi bi-arrow-left-right me-2"></i>Transfers</h2><a href="/Transfer/Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Assign Item</a></div>
+<div class="card animate-in"><div class="card-header"><span>All Transfers</span><form method="get" class="search-bar"><i class="bi bi-search search-icon"></i><input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search transfers..."/></form></div>
+<div class="card-body p-0">
+@if(Model.Any()){
+<div class="table-responsive"><table class="table"><thead><tr><th>Employee</th><th>Item</th><th>Qty</th><th>Date</th><th>Expected Return</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>@foreach(var t in Model){<tr>
+<td class="fw-semibold">@(t.Employee?.FullName ?? "—")</td><td>@(t.Item?.ItemName ?? "—")</td><td>@t.Quantity</td>
+<td>@t.TransferDate.ToString("MMM dd, yyyy")</td><td>@(t.ExpectedReturnDate?.ToString("MMM dd, yyyy") ?? "—")</td>
+<td><span class="badge-status @(t.Status=="Assigned"?"badge-assigned":t.Status=="Returned"?"badge-returned":"badge-damaged")">@t.Status</span></td>
+<td>
+@if(t.Status=="Assigned"){
+<a href="/Transfer/Return/@t.TransferId" class="btn btn-sm btn-outline-success" title="Return"><i class="bi bi-arrow-return-left me-1"></i>Return</a>
+<form id="dmg-@t.TransferId" asp-action="ReportDamage" method="post" class="d-inline"><input type="hidden" name="id" value="@t.TransferId"/><button type="button" onclick="confirmAction('dmg-@t.TransferId','Report Damage','Mark this item as damaged?','Yes, report')" class="btn btn-sm btn-outline-danger"><i class="bi bi-tools me-1"></i>Damage</button></form>
+}</td></tr>}</tbody></table></div>
+} else {<div class="empty-state"><i class="bi bi-arrow-left-right"></i><h5>No transfers found</h5></div>}
+</div></div>
+@if(ViewBag.TotalPages>1){<nav class="mt-3"><ul class="pagination justify-content-center">@for(int i=1;i<=ViewBag.TotalPages;i++){<li class="page-item @(i==ViewBag.Page?"active":"")"><a class="page-link" href="?page=@i&search=@ViewBag.Search">@i</a></li>}</ul></nav>}
